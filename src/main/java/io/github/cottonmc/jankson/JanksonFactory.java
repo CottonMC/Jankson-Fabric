@@ -9,7 +9,7 @@ import blue.endless.jankson.api.DeserializationException;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.advancements.triggers.CriterionTrigger;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.core.particles.ParticleType;
@@ -62,7 +62,6 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.PosRuleTestType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
@@ -87,7 +86,6 @@ public final class JanksonFactory {
 		//All the things you could potentially specify with just a registry ID
 		//Note: specifically excludes dynamic registries since we can't have static access to them.
 		register(builder, Activity.class,                    BuiltInRegistries.ACTIVITY);
-		register(builder, ArgumentTypeInfo.class,            BuiltInRegistries.COMMAND_ARGUMENT_TYPE);
 		register(builder, Attribute.class,                   BuiltInRegistries.ATTRIBUTE);
 		register(builder, AttributeType.class,               BuiltInRegistries.ATTRIBUTE_TYPE);
 		register(builder, Block.class,                       BuiltInRegistries.BLOCK);
@@ -127,8 +125,8 @@ public final class JanksonFactory {
 		register(builder, RecipeType.class,                  BuiltInRegistries.RECIPE_TYPE);
 		register(builder, RootPlacerType.class,              BuiltInRegistries.ROOT_PLACER_TYPE);
 		register(builder, RuleBlockEntityModifierType.class, BuiltInRegistries.RULE_BLOCK_ENTITY_MODIFIER);
-		register(builder, RuleTestType.class,                BuiltInRegistries.RULE_TEST);
 		register(builder, SensorType.class,                  BuiltInRegistries.SENSOR_TYPE);
+		register(builder, SerializableArgument.Type.class,   BuiltInRegistries.COMMAND_ARGUMENT_TYPE);
 		register(builder, SlotDisplay.Type.class,            BuiltInRegistries.SLOT_DISPLAY);
 		register(builder, SoundEvent.class,                  BuiltInRegistries.SOUND_EVENT);
 		register(builder, StatType.class,                    BuiltInRegistries.STAT_TYPE);
